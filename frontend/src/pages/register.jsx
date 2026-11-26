@@ -9,7 +9,7 @@ function Register() {
      resolver :zodResolver(registerschema)
 
      })
-function onSubmit1(data){
+function OnSubmit1(data){
     console.log(data);
     alert("register successs  .. 🤣🤣");
     naviagte("/")
@@ -18,15 +18,15 @@ function onSubmit1(data){
 
     return ( 
 
-    <form onSubmit={handleSubmit(onSubmit1)} >
-    <input type="text" placeholder="enter you name " required name ="username" {...register("name")}/>
-     <p>{errors.name?.mesage}</p>
-     <input type="email" placeholder="enter you email" required name ="email" {...register("email")}/>
-     <p>{errors.email?.mesage}</p>
-     <input type="password" placeholder="enter you password " required name ="password" {...register("password")}/>
-     <p>{errors.password?.mesage}</p>
-     <input type="number" placeholder="enter you number " required name ="number" {...register("number")}/>
-     <p>{errors.number?.mesage}</p>
+    <form onSubmit={handleSubmit(OnSubmit1)} >
+    <input type="text" placeholder="enter you name " required  {...register("name")}/>
+     <p>{errors.name?.message}</p>
+     <input type="email" placeholder="enter you email" required  {...register("email")}/>
+     <p>{errors.email?.message}</p>
+     <input type="password" placeholder="enter you password " required  {...register("password")}/>
+     <p>{errors.password?.message}</p>
+     <input type="number" placeholder="enter you age " required  {...register("age")}/>
+     <p>{errors.age?.message}</p>
      <button type="submit">submit ....</button>
   </form>
      );
