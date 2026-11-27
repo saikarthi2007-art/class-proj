@@ -1,18 +1,22 @@
-import {  useNavigate } from "react-router-dom";
+import {  useLocation, useNavigate } from "react-router-dom";
 import { registerschema } from "../component/FormSchema/registerscheme";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 function Register() {
-     const naviagte = useNavigate();
+     const navigate = useNavigate();
+     
      const {register,handleSubmit,formState:{errors}} = useForm({
      resolver :zodResolver(registerschema)
 
-     })
+    })
 function OnSubmit1(data){
     console.log(data);
     alert("register successs  .. 🤣🤣");
-    naviagte("/")
+    navigate("/",{state:data})
+}
+function Location(data){
+    console.log(data)
 }
 
 

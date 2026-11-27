@@ -10,6 +10,10 @@ import Settings from "./pages/settings";
 import Calander from "./pages/calander";
 import Client from "./pages/client";
 import Register from "./pages/register";
+import Admin from "./pages/Admin/adminlayout";
+import AdminDashboard from "./pages/Admin/dashboard";
+import AdminSettings from "./pages/Admin/settings";
+import Details from "./pages/Admin/details";
 
 
 
@@ -28,7 +32,14 @@ function App() {
   <Route path ="/calander"  element = {<Calander/>} />
   
   <Route path ="/settings"  element = {<Settings/>} />
-  <Route path="/register" element={<Register/>} />   
+  <Route path="/register" element={<Register/>} />
+  <Route path="/admin" element={<Admin/>}>
+    <Route path="dashboard" element={<AdminDashboard/>}></Route>
+    <Route path="settings" element={<AdminSettings/>}></Route>
+    <Route path="details" element={<Details/>}></Route>
+    
+  </Route>      
+
   </Routes>
   
   </BrowserRouter>

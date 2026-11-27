@@ -1,29 +1,35 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 
 function Login(){
-    
-        
-            
-     const navigate = useNavigate();   
-     const[formdata,setFormdata] = useState({
+          
+     const navigate = useNavigate(); 
+     const location=useLocation()  
+     const[logindata,setlogindata] = useState({
 
      username :"",
      password :"" });
 
+     const registerdata=location.state
+
    function handlesubmit(e){
     e.preventDefault();
-    alert("login success");
-    navigate("/dashboard",{
-        state:formdata,
-    });
+    console.log("register data",registerdata)
+    console.log("login data",logindata)
+    if(logindata.username===registerdata.name && logindata.password===registerdata.password){
+      console.log("Success")
+      navigate("/dashboard",{state:logindata})
+    }
+    else{
+        console.log("Invalid credentials")
+    }
    }
 
     function handlechange(e) {
       e.preventDefault();
-      setFormdata({
-        ...formdata,
+      setlogindata({
+        ...logindata,
         [e.target.name]:e.target.value,
       });
     }
