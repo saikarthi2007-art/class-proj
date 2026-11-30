@@ -9,7 +9,7 @@ function Dashboard() {
         setUserdata(location.state);
         console.log(userdata)
     }    
-*/
+   */
     const [count, setCount]=useState(0);
     useEffect(()=>{
         setUserdata(location.state)
