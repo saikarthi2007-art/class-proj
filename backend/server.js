@@ -12,7 +12,27 @@ const errorhandling = require("./middleware/errorhandling")
 
 const app=express()
 
-app.use(cors())
+const allowedOrigins=[
+    "http://localhost:5173"
+]
+
+const corsoptions={
+    origins: function(origin,callback){
+        if(!origin){
+            return callback(null,true)
+        }
+        if(!allowedOrigins.includes(origin)){
+            callback(null,true)
+        }
+        else{
+            callback(new Error("Not allowed by cors"))
+        }
+    },
+    methods :["GET","PORT","PUT","DELETE","PATCH"],
+    allowedHeader:["content-type","Authorization"]
+}
+    
+app.use(cors(corsoptions))
 app.use(express.json())
 
 app.use("/api/users",userRoutes);
