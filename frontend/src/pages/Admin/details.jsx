@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useEffect } from "react";
-import API from "../../components/api"
+import API from "../../component/api"
 function Admindashboard() {
   const[userdata,setUserdata] = useState([])
   useEffect(()=>{
