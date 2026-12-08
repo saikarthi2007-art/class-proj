@@ -1,66 +1,80 @@
+import { useState } from "react";
+import { useEffect } from "react";
+import API from "../../components/api"
+function Admindashboard() {
+  const[userdata,setUserdata] = useState([])
+  useEffect(()=>{
+    const getdata = async()=>{
+      try{
+        const token = localStorage.getItem("token")
+        const response = await API.get("/api/users/getusers",{
+        headers:{
+          Authorization: `Bearer ${token}`
+        }})
+        if(response.data.success===true){
+          setUserdata(response.data.data)
+        }
+        else{
+          console.log("there is no data")
+        }
+      }catch(error){
+        console.log(error.response.data)
+      }
+    }
+    getdata()
+  }, [])
 
-import { useState, useEffect } from "react";
-import API from "../../component/api";
-
-function UserDetails() {
-    const [userData, setUserdata] = useState([]);
-
-    useEffect(() => {
-        const getData = async () => {
-            try {
-                const token = localStorage.getItem("token");
-
-                const response = await API.get(
-                    "/api/users/getusers",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
-                );
-
-                if (response.data.success === true) {
-                    setUserdata(response.data.data);
-                } else {
-                    console.log("no data");
-                }
-            } catch (error) {
-                console.log(error.response?.data?.message || error.message);
-            }
-        };
-
-        getData();
-    }, []);
-
-    return (
-        <div>
-            <h1>Admin Dashboard</h1>
-
-            <table border="1" cellPadding="10">
-                <thead>
-                    <tr>
-                        <th>S.no</th>
-                        <th>id</th>
-                        <th>name</th>
-                        <th>email</th>
-                        <th>age</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {userData.map((user, index) => (
-                        <tr key={user._id}>
-                            <td>{index + 1}</td>
-                            <td>{user._id}</td>
-                            <td>{user.name}</td>
-                            <td>{user.email}</td>
-                            <td>{user.age}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    );
+    const handledelete = async (userID) => {
+    try {
+      const response = await API.delete(`/api/user/delete/${userID}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success === true) {
+        alert("User deleted");
+        getdata();
+      } else {
+        console.log(response.data);
+      }
+    } catch (error) {
+      console.log(error.response.data);
+    }
+  };
+    return ( 
+        <>
+        {userdata.length>0 ?(
+          <>
+          <h1>welcome to Admin Dashboard</h1>
+        <table>
+          <thead>
+            <tr>
+            <th>s.user</th>
+            <th>user_id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            </tr>
+          </thead>
+          <tbody>
+            {userdata.map((user,index)=>(
+              <tr key={user._id}>
+              <td>{index+1}</td>
+              <td>{user._id}</td>
+              <td>{user.name}</td>
+              <td>{user.email}</td>
+              <td>{user.age}</td>
+              <td><button onClick={() => handledelete(user._id)}>delete</button></td>
+              </tr>
+              
+            ))}
+          </tbody>
+        </table>
+          </>) : 
+          (<div>h1</div>)}</>
+      
+        
+     );
 }
 
-export default UserDetails;
+export default Admindashboard;
