@@ -5,9 +5,7 @@ import {jwtDecode} from "jwt-decode"
 
 
 function Login(){
-
-    
-          
+      
      const navigate = useNavigate(); 
      const[logindata,setlogindata] = useState({
 
